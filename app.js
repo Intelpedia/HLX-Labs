@@ -179,7 +179,7 @@ const products = [
     name: 'BPC-157',
     tier: "Extreme",
     desc: "BPC-157 is an experimental peptide investigated in preclinical research involving cellular signaling, tissue-response mechanisms, and biological repair pathways.",
-    price: 60.00,
+    price: 50.00,
     size: "10mg",
     productImage: "assets/BPC-157.jpg",
     coaImages: [
@@ -193,7 +193,7 @@ const products = [
     name: 'TB-500',
     tier: "Extreme",
     desc: "TB-500 is a synthetic peptide related to thymosin beta-4 and studied in laboratory research involving cellular migration, actin regulation, and tissue-response pathways.",
-    price: 70.00,
+    price: 50.00,
     size: "10mg",
     productImage: "assets/TB-500.jpg",
     coaImages: [
@@ -436,7 +436,7 @@ const products = [
     name: 'Wolverine Stack (BPC-157 / TB-500)',
     tier: "Extreme",
     desc: "Wolverine is a dual-peptide research blend combining BPC-157 and TB-500 for laboratory investigation of cellular signaling, cellular migration, and tissue-response pathways.",
-    price: 60.00,
+    price: 65.00,
     size: "10/10mg",
     productImage: "assets/Wolverine.jpg",
     coaImages: [
@@ -506,7 +506,14 @@ const products = [
     ]
   },
 ];
-function getCart(){try{const raw=localStorage.getItem('hlxCart')||sessionStorage.getItem('hlxCartBackup')||'[]';const data=JSON.parse(raw);return (Array.isArray(data)?data:[]).filter(x=>Number(x.id)!==28)}catch(e){console.error('HLX cart read failed',e);return []}}
+function getCart(){try{const raw=localStorage.getItem('hlxCart')||sessionStorage.getItem('hlxCartBackup')||'[]';const data=JSON.parse(raw);return (Array.isArray(data)?data:[]).filter(x=>Number(x.id)!==28).map(item=>{
+  const product=products.find(p=>p.id===Number(item.id));
+  if(!product)return item;
+  const options=productOptions(product);
+  const option=options.find(o=>String(o.key)===String(item.optionKey??'default'))
+    ?? options.find(o=>o.label===item.selectedOption);
+  return option?{...item,price:option.price}:item;
+})}catch(e){console.error('HLX cart read failed',e);return []}}
 function saveCart(c){try{const value=JSON.stringify(c);localStorage.setItem('hlxCart',value);sessionStorage.setItem('hlxCartBackup',value)}catch(e){console.error('HLX cart save failed',e);alert('Your browser could not save your cart. Please enable site storage.');return}updateCount()}
 function makeCartTransferLine(line){return {id:Number(line.id),optionKey:String(line.optionKey??'default'),cartKey:String(line.cartKey||makeCartKey(line.id,line.optionKey)),qty:Number(line.qty)||1}}
 function importCartFromLink(){const prefix='#hlx-cart=';if(!location.hash.startsWith(prefix))return;try{const incoming=JSON.parse(decodeURIComponent(location.hash.slice(prefix.length)));if(Array.isArray(incoming)){const existing=getCart();for(const line of incoming){if(!line||!Number.isFinite(Number(line.id))||!Number.isFinite(Number(line.qty))||Number(line.qty)<1)continue;const product=products.find(p=>p.id===Number(line.id));if(!product||product.outOfStock)continue;const option=productOptions(product).find(o=>String(o.key)===String(line.optionKey))||productOptions(product)[0];const key=makeCartKey(product.id,option.key);const found=existing.find(x=>String(x.cartKey||makeCartKey(x.id,x.optionKey))===key);if(found)found.qty=Math.max(Number(found.qty)||0,Number(line.qty));else existing.push({...product,price:option.price,selectedOption:option.label,optionKey:option.key,cartKey:key,qty:Number(line.qty)})}saveCart(existing)}}catch(e){console.error('Cart transfer failed',e)}history.replaceState(null,'',location.pathname+location.search)}

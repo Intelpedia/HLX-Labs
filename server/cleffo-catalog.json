@@ -204,7 +204,7 @@
     "name": "BPC-157",
     "size": "10mg",
     "sku": "BPC157-10mg",
-    "unit_cents": 6000,
+    "unit_cents": 5000,
     "image": "https://hlxlabs.com/assets/BPC-157.jpg",
     "active": true
   },
@@ -215,7 +215,7 @@
     "name": "TB-500",
     "size": "10mg",
     "sku": "TB500-10mg",
-    "unit_cents": 7000,
+    "unit_cents": 5000,
     "image": "https://hlxlabs.com/assets/TB-500.jpg",
     "active": true
   },
@@ -424,7 +424,7 @@
     "name": "Wolverine Stack (BPC-157 / TB-500)",
     "size": "10/10mg",
     "sku": "Wolv-10-10mg",
-    "unit_cents": 7500,
+    "unit_cents": 6500,
     "image": "https://hlxlabs.com/assets/Wolverine.jpg",
     "active": true
   },
