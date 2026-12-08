@@ -66,7 +66,7 @@ const products = [
     size: "10mg",
     productImage: "assets/HLS-1.jpeg",
     coaImages: [
-      "assets/COA-26072401.jpg"
+      "assets/COA-26103002.jpg"
     ]
   },
 
