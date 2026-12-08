@@ -239,7 +239,7 @@ const products = [
     size: "10mg",
     productImage: "assets/SEMAX.jpg",
     coaImages: [
-      "assets/COA-26082902.jpg"
+      "assets/COA-26111901.jpg"
     ]
   },
 
