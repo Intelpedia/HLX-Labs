@@ -426,7 +426,7 @@ const products = [
     size: "50/10/10mg",
     productImage: "assets/GLOW.jpg",
     coaImages: [
-      "assets/COA-26092301.jpg"
+      "assets/COA-26110504.jpg"
     ]
   },
 
