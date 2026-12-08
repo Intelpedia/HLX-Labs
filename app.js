@@ -298,7 +298,7 @@ const products = [
     size: "10mg",
     productImage: "assets/EPITHALON.png",
     coaImages: [
-      "assets/COA-26092601.jpg"
+      "assets/COA-26112101.jpg"
     ]
   },
 
