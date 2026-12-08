@@ -384,7 +384,7 @@ const products = [
     size: "10mg",
     productImage: "assets/MELANOTAN.jpg",
     coaImages: [
-      "assets/COA-26092502.jpg"
+      "assets/COA-26102901.jpg"
     ]
   },
 
