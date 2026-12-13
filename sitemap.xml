@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://hlxlabs.com/</loc></url>
+  <url><loc>https://hlxlabs.com/shop.html</loc></url>
+  <url><loc>https://hlxlabs.com/coa.html</loc></url>
+  <url><loc>https://hlxlabs.com/faq.html</loc></url>
+  <url><loc>https://hlxlabs.com/shipping.html</loc></url>
+  <url><loc>https://hlxlabs.com/contact.html</loc></url>
   <url><loc>https://hlxlabs.com/terms.html</loc></url>
   <url><loc>https://hlxlabs.com/privacy.html</loc></url>
 </urlset>
