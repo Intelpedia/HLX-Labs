@@ -563,6 +563,7 @@ function storefrontPrice(p){
  const format=n=>'$'+n.toFixed(2);
  return min===max?format(min):format(min)+'–'+format(max);
 }
+const PRODUCT_SLUGS = {1:'hlr-3',2:'hlt-2',3:'hls-1',4:'cagrilintide',5:'tesamorelin',6:'ipamorelin',7:'cjc-1295',8:'sermorelin',9:'ghrp-2',10:'ghrp-6',11:'bpc-157',12:'tb-500',13:'ghk-cu',14:'kpv',15:'semax',16:'selank',17:'snap-8',18:'mots-c',19:'epithalon',20:'nad-plus',21:'thymosin-alpha-1',22:'pt-141',23:'kisspeptin',24:'melanotan-i',25:'melanotan-ii',26:'dsip',27:'vip',29:'glow',30:'wolverine-stack',31:'cjc-1295-ipa',32:'klow-cu',33:'ss-31',34:'igf-1-lr3'};
 function renderProducts(tier=currentShopState.tier){
   const el=document.querySelector('#products');if(!el)return;
   currentShopState.tier=tier||'All';
@@ -580,7 +581,7 @@ function renderProducts(tier=currentShopState.tier){
   el.innerHTML=list.map(p=>{
     const options=productOptions(p);
     return `<article class="product-card shop-product-card">
-      <a class="product-link" href="product.html?id=${p.id}">
+      <a class="product-link" href="product/${PRODUCT_SLUGS[p.id]||p.id}.html">
         <div class="shop-product-image"><img src="${p.productImage}" alt="${p.name} vial" loading="lazy"></div>
         <div class="product-card-body">
           <h3>${p.name}</h3>
@@ -743,7 +744,7 @@ function renderProductDetail(){
       <section class="product-gallery" aria-label="Product images">
         <div class="product-stage">
           <button class="gallery-arrow gallery-prev" type="button" aria-label="Previous image">‹</button>
-          <img id="galleryMain" src="${p.productImage}" alt="${p.name} product image placeholder">
+          <img id="galleryMain" src="${p.productImage}" alt="${p.name} vial – HLX Labs">
           <button class="gallery-arrow gallery-next" type="button" aria-label="Next image">›</button>
           <div class="gallery-counter"><span id="galleryIndex">1</span> / ${gallery.length}</div>
         </div>
@@ -779,7 +780,7 @@ function renderProductDetail(){
     </div>
     <section class="related-products">
       <div class="related-heading"><h2>RELATED PRODUCTS</h2><a href="shop.html">VIEW ALL PRODUCTS →</a></div>
-      <div class="related-grid">${related.map(r=>{const rp=productOptions(r)[0]?.price??r.price??0;return `<a class="related-card" href="product.html?id=${r.id}"><img src="${r.productImage}" alt="${r.name} placeholder"><div><strong>${r.name}</strong><span>$${Number(rp).toFixed(2)}</span><em>${r.tier.toUpperCase()}</em></div></a>`}).join('')}</div>
+      <div class="related-grid">${related.map(r=>{const rp=productOptions(r)[0]?.price??r.price??0;return `<a class="related-card" href="product.html?id=${r.id}"><img src="${r.productImage}" alt="${r.name} vial – HLX Labs"><div><strong>${r.name}</strong><span>$${Number(rp).toFixed(2)}</span><em>${r.tier.toUpperCase()}</em></div></a>`}).join('')}</div>
     </section>`;
 
   const images=gallery;
