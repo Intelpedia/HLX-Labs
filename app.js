@@ -471,7 +471,8 @@ const products = [
     size: "50/10/10/10mg",
     productImage: "assets/KLOW.jpg",
     coaImages: [
-      "assets/COA-KLOW.jpg?v=20261026-1"
+      "assets/COA-KLOW.jpg?v=20261026-1",
+      "assets/COA-KLOW-26081802.jpg"
     ]
   },
 
