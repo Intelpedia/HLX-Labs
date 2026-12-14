@@ -31,6 +31,8 @@ const products = [
       { size: "10mg", image: "assets/COA-Reta10mg.jpg" }, 
       { size: "12mg", image: "assets/COA-Reta12mg.jpg" }, 
       { size: "20mg", image: "assets/COA-Reta20mg.jpg" },
+      {size:"20mg•Lot26100105",image:"assets/COA-HLR3-20mg-26100105.jpg"},
+      {size:"20mg•Lot26100805",image:"assets/COA-HLR3-20mg-26100805.jpg"},
       { size: "30mg", image: "assets/COA-Reta30mg.jpg" }
     ]
   },
@@ -197,7 +199,8 @@ const products = [
     size: "10mg",
     productImage: "assets/TB-500.jpg",
     coaImages: [
-      "assets/COA-26110304.jpg"
+      "assets/COA-26110304.jpg",
+      "assets/COA-TB500-10mg-26090302.jpg"
     ]
   },
 
