@@ -34,7 +34,7 @@
   </url>
   <url>
     <loc>https://hlxlabs.com/product/hlr-3.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <image:image>
       <image:loc>https://hlxlabs.com/assets/RETATRUTIDE.JPG</image:loc>
       <image:title>HLR-3 vial – HLX Labs</image:title>
@@ -54,6 +54,14 @@
     <image:image>
       <image:loc>https://hlxlabs.com/assets/COA-Reta30mg.jpg</image:loc>
       <image:title>HLR-3 30mg certificate of analysis – HLX Labs</image:title>
+    </image:image>
+    <image:image>
+        <image:loc>https://hlxlabs.com/assets/COA-HLR3-20mg-26100105.jpg</image:loc>
+      <image:title>HLR-3  20mg  certificate  of  analysis  lot  26100105  –  HLX  Labs</image:title>
+    </image:image>
+    <image:image>
+        <image:loc>https://hlxlabs.com/assets/COA-HLR3-20mg-26100805.jpg</image:loc>
+      <image:title>HLR-3  20mg  certificate  of  analysis  lot  26100805  –  HLX  Labs</image:title>
     </image:image>
   </url>
   <url>
@@ -198,7 +206,7 @@
   </url>
   <url>
     <loc>https://hlxlabs.com/product/tb-500.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <image:image>
       <image:loc>https://hlxlabs.com/assets/TB-500.jpg</image:loc>
       <image:title>TB-500 vial – HLX Labs</image:title>
@@ -206,6 +214,10 @@
     <image:image>
       <image:loc>https://hlxlabs.com/assets/COA-26110304.jpg</image:loc>
       <image:title>TB-500 certificate of analysis – HLX Labs</image:title>
+    </image:image>
+    <image:image>
+        <image:loc>https://hlxlabs.com/assets/COA-TB500-10mg-26090302.jpg</image:loc>
+      <image:title>TB-500  10mg  certificate  of  analysis  lot  26090302  –  HLX  Labs</image:title>
     </image:image>
   </url>
   <url>
