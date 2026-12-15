@@ -7,6 +7,7 @@ window.HLXReports = (() => {
     { id: 'monthlySection', label: 'Monthly sales' },
     { id: 'productsSection', label: 'Products' },
     { id: 'discountsSection', label: 'Discount codes' },
+    { id: 'affiliatesSection', label: 'Affiliates' },
     { id: 'ordersSection', label: 'Orders' },
     { id: 'contactsSection', label: 'Mailing list' }
   ];
@@ -81,7 +82,40 @@ window.HLXReports = (() => {
     ])));
     if (!matches.length) document.querySelector('#products').append(row(['No matching products.']));
   }
+  const affiliateCode = document.querySelector('#affiliateCode');
+  const affiliateRate = document.querySelector('#affiliateRate');
+  const affiliateEstimate = document.querySelector('#affiliateEstimate');
+  let affiliateSummaries = [];
+  function estimateCommission(cents, rate) {
+    if (rate === '' || !/^(?:\d+(?:\.\d{1,2})?|\.\d{1,2})$/.test(rate)) return null;
+    const basisPoints = Math.round(Number(rate) * 100);
+    if (basisPoints > 10000) return null;
+    return Math.round(cents * basisPoints / 10000);
+  }
+  function renderAffiliateEstimate() {
+    const summary = affiliateSummaries.find(item => item.code === affiliateCode.value);
+    affiliateEstimate.replaceChildren();
+    if (!summary) return;
+    const commission = estimateCommission(summary.product_sales_cents, affiliateRate.value);
+    affiliateEstimate.append(row([summary.code, summary.paid_orders, money(summary.product_sales_cents), money(commission)]));
+  }
+  function renderAffiliateSummaries(summaries) {
+    if (!affiliateCode) return;
+    const selected = affiliateCode.value;
+    affiliateSummaries = summaries;
+    affiliateCode.replaceChildren(new Option('Choose a code', ''));
+    for (const item of summaries) affiliateCode.add(new Option(item.code, item.code));
+    affiliateCode.value = summaries.some(item => item.code === selected) ? selected : '';
+    renderAffiliateEstimate();
+  }
+  affiliateCode?.addEventListener('change', () => {
+    affiliateRate.value = '';
+    renderAffiliateEstimate();
+  });
+  affiliateRate?.addEventListener('input', renderAffiliateEstimate);
   function clear() {
+    renderAffiliateSummaries([]);
+    if (affiliateRate) affiliateRate.value = '';
     window.HLXMailingList?.clear();
     products = [];
     for (const id of ['costRules','costWarning']) document.querySelector('#' + id).textContent = '';
@@ -122,12 +156,13 @@ window.HLXReports = (() => {
     products = result.products;
     renderProducts();
     document.querySelector('#summary').replaceChildren(...result.summary.map(s => row([s.code, s.paid_orders, money(s.product_sales_cents), money(s.discounts_cents), money(s.paid_total_cents)])));
+    renderAffiliateSummaries(result.summary);
     const orders = result.orders.map(o => row([o.order_number, new Date(o.created_at).toLocaleString(), o.discount_code || '—', o.source,
       o.items.map(i => `${i.name} ${i.selectedOption || ''} × ${i.qty} @ ${money(Math.round(i.price * 100))}`).join('; '),
       money(o.subtotal_cents-o.discount_cents), o.breakdown_known ? money(o.discount_cents) : 'Not recorded', money(o.total_cents), 'Paid', money(o.specified_cost_cents), money(o.estimated_profit_cents)]));
     document.querySelector('#orders').replaceChildren(...(orders.length ? orders : [row(['No paid orders for this selection yet.'])]));
   }
-  document.querySelector('#reportSections').replaceChildren(...sections.map(section => {
+  document.querySelector('#reportSections').replaceChildren(...sections.filter(section => document.getElementById(section.id)).map(section => {
     const link = document.createElement('a'); link.href = '#' + section.id; link.textContent = section.label; link.addEventListener('click', () => { for (const nav of document.querySelectorAll('#reportSections a')) { nav.classList.remove('active'); nav.removeAttribute('aria-current'); } link.classList.add('active'); link.setAttribute('aria-current','location'); }); if (section.id === 'overviewSection') { link.className = 'active'; link.setAttribute('aria-current','location'); } return link;
   }));
   document.querySelector('#productSearch').addEventListener('input',renderProducts);
