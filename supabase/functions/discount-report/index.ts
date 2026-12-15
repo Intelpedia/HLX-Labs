@@ -10,9 +10,16 @@ Deno.serve(async (req: Request) => {
     if (!token) return json({ error: "Sign in to view reports." }, 401);
     const { data, error } = await admin.auth.getUser(token);
     if (error || !data.user) return json({ error: "Your session expired. Sign in again." }, 401);
+    const url = new URL(req.url);
+    if (url.searchParams.get("view") === "affiliate") {
+      if (!data.user.email_confirmed_at) return json({ error: "Confirm your account email to view your affiliate review." }, 403);
+      const result = await admin.rpc("hlx_affiliate_review", { affiliate_user_id: data.user.id });
+      if (result.error) throw new Error("Affiliate review unavailable");
+      if (!result.data) return json({ error: "No active affiliate code is assigned to your account." }, 403);
+      return json(result.data);
+    }
     // getUser reads trusted current server metadata, never user-editable user_metadata.
     if (!data.user.email_confirmed_at || data.user.app_metadata?.hlx_admin !== true) return json({ error: "Administrator access required." }, 403);
-    const url = new URL(req.url);
     if (url.searchParams.get("view") === "contacts") {
       const offset = Number(url.searchParams.get("offset") || 0);
       if (!Number.isSafeInteger(offset) || offset < 0 || offset > 10000000) return json({ error: "Invalid contact page." }, 400);
