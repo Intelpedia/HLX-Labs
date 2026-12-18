@@ -174,7 +174,7 @@
   </url>
   <url>
     <loc>https://hlxlabs.com/product/hls-1.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <image:image>
       <image:loc>https://hlxlabs.com/assets/HLS-1.jpeg</image:loc>
       <image:title>HLS-1 vial – HLX Labs</image:title>
@@ -182,6 +182,10 @@
     <image:image>
       <image:loc>https://hlxlabs.com/assets/COA-26103002.jpg</image:loc>
       <image:title>HLS-1 certificate of analysis – HLX Labs</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hlxlabs.com/assets/COA-hls-1-10mg-26072401.jpg</image:loc>
+      <image:title>HLS-1 10mg, lot 26072401 certificate of analysis – HLX Labs</image:title>
     </image:image>
   </url>
   <url>
