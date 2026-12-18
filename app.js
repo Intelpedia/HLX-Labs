@@ -29,10 +29,13 @@ const products = [
     productImage: "assets/RETATRUTIDE.JPG",
     coaImages: [
       { size: "10mg", image: "assets/COA-Reta10mg.jpg" }, 
+      {size:"10mg•Lot 26082605",image:"assets/COA-HLR3-10mg-26082605.jpg"},
       { size: "12mg", image: "assets/COA-Reta12mg.jpg" }, 
       { size: "20mg", image: "assets/COA-Reta20mg.jpg" },
       {size:"20mg•Lot26100105",image:"assets/COA-HLR3-20mg-26100105.jpg"},
       {size:"20mg•Lot26100805",image:"assets/COA-HLR3-20mg-26100805.jpg"},
+      {size:"20mg•Lot 26090103",image:"assets/COA-HLR3-20mg-26090103.jpg"},
+      {size:"20mg•Lot 26100805 (2)",image:"assets/COA-HLR3-20mg-26100805-2.jpg"},
       { size: "30mg", image: "assets/COA-Reta30mg.jpg" }
     ]
   },
@@ -52,7 +55,9 @@ const products = [
     productImage: "assets/TIRZEPATIDE.JPG",
     coaImages: [
       { size: "10mg", image: "assets/COA-Tirz10mg.jpg" },
+      {size:"10mg•Lot 260502",image:"assets/COA-HLT2-10mg-260502.jpg"},
       { size: "30mg", image: "assets/COA-Tirz30mg.jpg" },
+      {size:"30mg•Lot 26091603",image:"assets/COA-HLT2-30mg-26091603.jpg"},
       { size: "40mg", image: "assets/COA-Tirz40mg.jpg" },
       { size: "60mg", image: "assets/COA-Tirz60mg.jpg" }
     ]
@@ -101,7 +106,8 @@ const products = [
     coaImages: [
       { size: "10mg", image: "assets/COA-Tesa10mg.jpg" },
       { size: "20mg", image: "assets/COA-Tesa20mg.jpg" },
-      { size: "30mg", image: "assets/COA-Tesa30mg.jpg" }
+      { size: "30mg", image: "assets/COA-Tesa30mg.jpg" },
+      {size:"30mg•Lot 26300703",image:"assets/COA-TESA-30mg-26300703.jpg"}
     ]
   },
 
@@ -185,7 +191,8 @@ const products = [
     size: "10mg",
     productImage: "assets/BPC-157.jpg",
     coaImages: [
-      "assets/COA-26100201.jpg"
+      "assets/COA-26100201.jpg",
+      {size:"10mg•Lot 26072501",image:"assets/COA-BPC157-10mg-26072501.jpg"}
     ]
   },
 
@@ -242,7 +249,8 @@ const products = [
     size: "10mg",
     productImage: "assets/SEMAX.jpg",
     coaImages: [
-      "assets/COA-26111901.jpg"
+      "assets/COA-26111901.jpg",
+      {size:"10mg•Lot 26082902",image:"assets/COA-SEMAX-10mg-26082902.jpg"}
     ]
   },
 
@@ -287,7 +295,9 @@ const products = [
     productImage: "assets/Motsreal.jpg",
     coaImages: [
       { size: "10mg", image: "assets/COA-MOTS10mg.jpg" },
-      { size: "40mg", image: "assets/COA-MOTS 40mg.jpg" }
+      {size:"10mg•Lot 26070901",image:"assets/COA-MOTS-10mg-26070901.jpg"},
+      { size: "40mg", image: "assets/COA-MOTS 40mg.jpg" },
+      {size:"40mg•Lot 26091503",image:"assets/COA-MOTS-40mg-26091503.jpg"}
     ]
   },
 
@@ -317,7 +327,8 @@ const products = [
     ],
     productImage: "assets/NAD+.png",
     coaImages: [
-      "assets/COA-260906.jpg"
+      "assets/COA-260906.jpg",
+      {size:"1000mg•Lot 262204",image:"assets/COA-NAD-1000mg-262204.jpg"}
     ]
   },
 
@@ -345,7 +356,8 @@ const products = [
     size: "10mg",
     productImage: "assets/PT-141.jpg",
     coaImages: [
-      "assets/COA-26101602.jpg"
+      "assets/COA-26101602.jpg",
+      {size:"10mg•Lot 261903",image:"assets/COA-PT141-10mg-261903.jpg"}
     ]
   },
 
@@ -443,7 +455,8 @@ const products = [
     size: "10/10mg",
     productImage: "assets/Wolverine.jpg",
     coaImages: [
-      "assets/COA-Wolverine.jpg"
+      "assets/COA-Wolverine.jpg",
+      {size:"10/10mg•Lot 26091601",image:"assets/COA-WOLVERINE-26091601.jpg"}
     ]
   },
 
@@ -475,7 +488,8 @@ const products = [
     productImage: "assets/KLOW.jpg",
     coaImages: [
       "assets/COA-KLOW.jpg?v=20261026-1",
-      "assets/COA-KLOW-26081802.jpg"
+      "assets/COA-KLOW-26081802.jpg",
+      {size:"lot 26091002",image:"assets/COA-KLOW-26091002.jpg"}
     ]
   },
 
