@@ -113,3 +113,6 @@
   #homeHeroImage{width:100%;height:min(120vh,1701px,110.75vw);max-height:120vh;object-fit:contain;object-position:center;background:#000}
   section.hero-replica>a.hero-hotspot.shop[href="shop.html"]{left:50%;transform:translateX(-50%);width:calc(var(--hero-w)*.72)}
 }
+
+/* Desktop wide homepage hero: capped, whole image, no crop */
+@media (min-width:769px){.hero-replica{--hero-w:min(1536px,100%,169.5vh);width:var(--hero-w);max-width:1536px;margin-inline:auto}.hero-replica picture{display:block}.hero-replica #homeHeroImage{display:block;width:100%;height:auto;max-height:120vh;object-fit:contain;aspect-ratio:auto}section.hero-replica>a.hero-hotspot.shop[href="shop.html"]{left:19%;top:67.5%;width:62%;height:9.5%;transform:none}}
