@@ -116,3 +116,5 @@
 
 /* Desktop wide homepage hero: capped, whole image, no crop */
 @media (min-width:769px){.hero-replica{--hero-w:min(1536px,100%,169.5vh);width:var(--hero-w);max-width:1536px;margin-inline:auto}.hero-replica picture{display:block}.hero-replica #homeHeroImage{display:block;width:100%;height:auto;max-height:120vh;object-fit:contain;aspect-ratio:auto}section.hero-replica>a.hero-hotspot.shop[href="shop.html"]{left:19%;top:67.5%;width:62%;height:9.5%;transform:none}}
+/* Reviews on Trustpilot link: gold, stands out wherever it appears */
+a[href*="trustpilot.com"]{color:#ffd700;font-weight:800;text-decoration:underline;text-underline-offset:3px}a[href*="trustpilot.com"]:hover,a[href*="trustpilot.com"]:focus-visible{color:#ffe45c}
