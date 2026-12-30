@@ -17,7 +17,18 @@
 .affiliate-apply ul{padding-inline-start:1.3rem;line-height:1.7;margin-bottom:1.2rem}
 .affiliate-apply{scroll-margin-top:210px}
 @media(max-width:700px){.affiliate-steps{grid-template-columns:1fr}}
-</style><style>.affiliate-steps>div{background:#171417;border:1px solid #3d2b30;border-radius:12px;padding:1.4rem}.affiliate-steps dd{margin:.35rem 0 0;font-weight:750;font-size:1.25rem}.affiliate-hero a[hidden]{display:none}</style></head><body>
+</style><style>.affiliate-steps>div{background:#171417;border:1px solid #3d2b30;border-radius:12px;padding:1.4rem}.affiliate-steps dd{margin:.35rem 0 0;font-weight:750;font-size:1.25rem}.affiliate-hero a[hidden]{display:none}
+.affiliate-monthly h2{margin-bottom:.35rem}
+.affiliate-monthly p{margin:0 0 1rem}
+.affiliate-table-wrap{overflow-x:auto;border:1px solid #3d2b30;border-radius:12px;background:#171417}
+.affiliate-table-wrap:focus-visible{outline:2px solid #f4b06c;outline-offset:3px}
+.affiliate-monthly table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.affiliate-monthly th,.affiliate-monthly td{padding:.9rem 1rem;text-align:right;white-space:nowrap}
+.affiliate-monthly th:first-child{text-align:left}
+.affiliate-monthly thead{background:#241c21}
+.affiliate-monthly tbody tr{border-top:1px solid #3d2b30}
+.affiliate-current-month{display:block;font-size:.75rem;font-weight:600;color:#f4b06c;margin-top:.2rem}
+</style></head><body>
 <div class="hlx-header-stack"><header class="site-header"><a class="brand" href="./"><img src="assets/logo.png" alt="HLX Labs logo"><span><b>HLX</b> LABS</span></a><nav><a href="./">HOME</a><a href="shop.html">SHOP</a><a href="coa.html">COAs</a><a href="contact.html">CONTACT</a><a href="account.html">ACCOUNT</a><a class="cart-pill" href="cart.html">CART (<span class="cart-count">0</span>)</a></nav></header>
 <aside class="hlx-santa-flight" aria-label="Holiday promotion"><div class="hlx-santa-pass"><svg class="hlx-santa-team" aria-hidden="true" viewBox="0 0 594 103">
 <defs>
@@ -60,8 +71,19 @@
     <a id="affiliateSignIn" class="btn primary" href="account.html?next=affiliate-dashboard.html" hidden>Sign in</a>
   </div></section>
   <section id="affiliateReview" class="affiliate-process" aria-labelledby="affiliate-review-title" hidden>
-    <h2 id="affiliate-review-title">Your performance</h2>
+    <h2 id="affiliate-review-title">Performance since tracking began</h2>
     <dl class="affiliate-steps" id="affiliateMetrics"></dl>
+    <section class="affiliate-monthly" aria-labelledby="affiliate-monthly-title">
+      <h2 id="affiliate-monthly-title">Monthly sales</h2>
+      <p>New York calendar months. The current month shows sales to date.</p>
+      <div class="affiliate-table-wrap" role="region" aria-labelledby="affiliate-monthly-title" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Month</th><th scope="col">Paid orders</th><th scope="col">Net product sales</th><th scope="col">Estimated commission</th></tr></thead>
+          <tbody id="affiliateMonthlyRows"></tbody>
+        </table>
+      </div>
+      <p id="affiliateMonthlyStatus" hidden>Monthly sales are temporarily unavailable.</p>
+    </section>
     <p>Product sales are after discounts and exclude tax and shipping. The commission shown is an estimate. Final payouts may be adjusted for refunds and chargebacks.</p>
   </section>
 </main><footer class="professional-footer">
@@ -76,4 +98,4 @@
     <div class="footer-links-block"><h3>COMPANY</h3><a href="affiliates.html">Affiliate Program</a><a href="index.html#about">Our Story</a><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a></div>
   </div>
   <div class="footer-bottom"><span>© 2026 HLX Labs. All Rights Reserved.</span><span>Products and information are intended for laboratory research use only.</span></div>
-</footer><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="app.js?v=b11f91d69fcf"></script><script src="affiliate-dashboard.js" defer></script></body></html>
+</footer><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="app.js?v=b11f91d69fcf"></script><script src="affiliate-dashboard.js?v=monthly-1" defer></script></body></html>
