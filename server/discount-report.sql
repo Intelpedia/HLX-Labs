@@ -11,7 +11,11 @@ with paid as (
  coalesce(sum(p.subtotal_cents-p.discount_cents),0) as product_sales_cents,
  coalesce(sum(p.discount_cents),0) as discounts_cents,
  coalesce(sum(p.total_cents),0) as paid_total_cents
- from public.cleffo_discount_codes c left join paid p on p.discount_code=c.code
+ from (
+   select code from public.cleffo_discount_codes
+   union
+   select discount_code as code from paid where discount_code is not null
+ ) c left join paid p on p.discount_code=c.code
  where c.code not like 'QA\_%' escape '\'
  group by c.code
 ), filtered as (
